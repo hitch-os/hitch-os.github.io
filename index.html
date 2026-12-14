@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hitch — Full, persistent Linux on USB drives</title>
+  <meta name="description" content="Install a full, persistent Linux system (or Windows To Go, planned) onto USB drives or secondary internal drives — one drive or many at once — from Windows or Linux.">
+  <meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#18181B" media="(prefers-color-scheme: dark)">
+
+  <!-- Favicons -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hitch-os.github.io/">
+  <meta property="og:title" content="hitch — Full, persistent Linux on USB drives">
+  <meta property="og:description" content="Install a full, persistent Linux system onto USB drives or secondary internal drives — one drive or many at once — from Windows or Linux.">
+  <meta property="og:image" content="https://hitch-os.github.io/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="hitch — Full, persistent Linux on USB drives">
+  <meta name="twitter:description" content="Real, persistent Linux installs on USB drives — one or many at once — from Windows or Linux.">
+  <meta name="twitter:image" content="https://hitch-os.github.io/social-preview.png">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="./" aria-label="hitch home">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/brand/wordmark/hitch-wordmark-light.svg">
+          <img class="wordmark wordmark-nav" src="assets/brand/wordmark/hitch-wordmark-ink.svg" alt="hitch" width="104" height="38">
+        </picture>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#download">Download</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#systems">Systems</a>
+        <a href="#safety">Safety</a>
+        <a href="https://github.com/hitch-os/hitch" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="download">
+      <div class="container">
+        <div class="hero-copy">
+          <p class="release-pill">
+            <span class="release-dot" aria-hidden="true"></span>
+            <span id="release-badge">v0.1.0-rc.1 · Pre-release</span>
+          </p>
+          <h1>Real Linux installs on USB — one drive or many.</h1>
+          <p class="hero-lead">
+            Install a full, persistent Linux system onto USB drives or secondary internal drives from Windows or Linux.
+            Unlike live-USB tools, updates, apps, and files stay — and a portable drive boots on any UEFI PC.
+          </p>
+        </div>
+
+        <div class="download-grid" aria-label="Download Hitch">
+          <div class="download-card">
+            <div class="download-card-head">
+              <h2>Windows</h2>
+              <span class="platform-meta">64-bit (x64) · Bundled QEMU builder</span>
+            </div>
+            <div class="btn-group">
+              <a class="btn btn-primary" data-asset="win-setup" href="https://github.com/hitch-os/hitch/releases/download/v0.1.0-rc.1/Hitch-0.1.0-rc.1-Setup.exe">
+                <span>Setup (.exe)</span>
+                <span class="btn-sub">Installer</span>
+              </a>
+              <a class="btn btn-secondary" data-asset="win-zip" href="https://github.com/hitch-os/hitch/releases/download/v0.1.0-rc.1/hitch-windows-x64.zip">
+                <span>Portable (.zip)</span>
+                <span class="btn-sub">No install</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="download-card">
+            <div class="download-card-head">
+              <h2>Linux</h2>
+              <span class="platform-meta">64-bit (x86_64) · Native rootless builds</span>
+            </div>
+            <div class="btn-group btn-group-linux">
+              <a class="btn btn-primary" data-asset="linux-appimage" href="https://github.com/hitch-os/hitch/releases/download/v0.1.0-rc.1/Hitch-0.1.0-rc.1-x86_64.AppImage">
+                <span>AppImage</span>
+                <span class="btn-sub">Universal</span>
+              </a>
+              <a class="btn btn-secondary" data-asset="linux-deb" href="https://github.com/hitch-os/hitch/releases/download/v0.1.0-rc.1/hitch_0.1.0.rc.1_amd64.deb">
+                <span>.deb</span>
+                <span class="btn-sub">Debian / Ubuntu</span>
+              </a>
+              <a class="btn btn-secondary" data-asset="linux-rpm" href="https://github.com/hitch-os/hitch/releases/download/v0.1.0-rc.1/hitch-0.1.0.rc.1-1.x86_64.rpm">
+                <span>.rpm</span>
+                <span class="btn-sub">Fedora / openSUSE</span>
+              </a>
+              <a class="btn btn-secondary" data-asset="linux-tar" href="https://github.com/hitch-os/hitch/releases/download/v0.1.0-rc.1/hitch-linux-x86_64.tar.gz">
+                <span>.tar.gz</span>
+                <span class="btn-sub">Archive</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <p class="download-meta">
+          <a id="release-notes-link" href="https://github.com/hitch-os/hitch/releases/tag/v0.1.0-rc.1">Release notes (v0.1.0-rc.1)</a>
+          <span aria-hidden="true">·</span>
+          <a data-asset="checksums" href="https://github.com/hitch-os/hitch/releases/download/v0.1.0-rc.1/SHA256SUMS">SHA256SUMS</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/hitch-os/hitch/releases">All releases on GitHub</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <h2>How it works</h2>
+          <p>Simple enough for one USB stick, built to handle a whole lab batch at once.</p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="card step-card">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3>Choose a system and drives</h3>
+            <p>
+              Pick a supported release pulled straight from each distro's servers — or drop your own ISO.
+              Select one USB or secondary internal drive, or check as many drives as you have plugged in.
+            </p>
+          </li>
+          <li class="card step-card">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3>Build locally on your PC</h3>
+            <p>
+              Hitch verifies official checksums and signatures, then builds a portable UEFI system image
+              right on your machine — natively without root on Linux, or in a small bundled QEMU VM on Windows.
+            </p>
+          </li>
+          <li class="card step-card">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3>Write, verify, and boot anywhere</h3>
+            <p>
+              Drives are written in parallel and verified. Each drive gets its own partition GUIDs,
+              <code>machine-id</code>, SSH host keys, hostname, and account setup — ready to boot on any UEFI PC.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="systems">
+      <div class="container">
+        <div class="section-head">
+          <h2>Supported systems</h2>
+          <p>
+            Every boot-tested system below is built from its official ISO and verified in a fresh UEFI VM
+            (with Secure Boot enabled where supported), including first-boot account setup and non-English locales.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="systems-table">
+            <thead>
+              <tr>
+                <th scope="col">System</th>
+                <th scope="col">Editions</th>
+                <th scope="col">Boot-tested (2026-12-14)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ubuntu</strong></td>
+                <td>Desktop, Server</td>
+                <td><span class="status-tag status-tested">Tested</span> 26.10, 26.04, 24.04, 22.04 (desktop)</td>
+              </tr>
+              <tr>
+                <td><strong>Ubuntu flavours</strong></td>
+                <td>Kubuntu, Xubuntu, Lubuntu, Ubuntu MATE, Budgie, Studio, Unity, Cinnamon, Edubuntu, Kylin</td>
+                <td><span class="status-tag status-tested">Tested</span> 26.10, 26.04 (not MATE), 24.04</td>
+              </tr>
+              <tr>
+                <td><strong>Linux Mint</strong></td>
+                <td>Cinnamon, MATE, Xfce</td>
+                <td><span class="status-tag status-tested">Tested</span> 22.3, 21.3</td>
+              </tr>
+              <tr>
+                <td><strong>Zorin OS</strong></td>
+                <td>Core</td>
+                <td><span class="status-tag status-tested">Tested</span> 18, 17</td>
+              </tr>
+              <tr>
+                <td><strong>Pop!_OS</strong></td>
+                <td>Intel/AMD, NVIDIA</td>
+                <td><span class="status-tag status-tested">Tested</span> 26.04, 24.04 (Secure Boot must be off)</td>
+              </tr>
+              <tr>
+                <td><strong>More Linux distros</strong></td>
+                <td>Debian, Kali Linux, Fedora, openSUSE Tumbleweed, Arch Linux, CachyOS, NixOS, Bazzite</td>
+                <td><span class="status-tag status-planned">Planned</span></td>
+              </tr>
+              <tr>
+                <td><strong>Windows To Go</strong></td>
+                <td>From your own official Windows ISO</td>
+                <td><span class="status-tag status-planned">Planned</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="section-note">
+          Releases not boot-tested yet are still offered in the app and clearly marked <strong>Untested</strong>.
+          Everything is built on your own PC from official upstream ISOs — Hitch never hosts or redistributes operating system images.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="safety">
+      <div class="container">
+        <div class="section-head">
+          <h2>Safety &amp; privacy</h2>
+          <p>Engineered to protect your running computer and keep every build transparent and verifiable.</p>
+        </div>
+
+        <div class="safety-grid">
+          <article class="card">
+            <h3>Built on your PC</h3>
+            <p>
+              Every system is assembled locally from official distro ISOs or an ISO you supply.
+              Hitch does not redistribute modified OS images and sends no telemetry.
+            </p>
+          </article>
+          <article class="card">
+            <h3>System disk refusal</h3>
+            <p>
+              The disk running your operating system is locked out in the GUI and independently
+              refused by the separate writer helper, which re-checks the live drive list before every write.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Secure Boot ready</h3>
+            <p>
+              Portable drives install to the UEFI removable boot path with signed shim and GRUB
+              where supported, and each system displays its Secure Boot status before you write.
+            </p>
+          </article>
+          <article class="card">
+            <h3>SHA-256 &amp; PGP verification</h3>
+            <p>
+              Official ISO checksums are verified — along with PGP signatures where distros sign them —
+              and every target drive is read back and verified after writing.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Rootless builds &amp; udisks2</h3>
+            <p>
+              The GUI stays unprivileged. On Linux, builds run rootless in a user namespace and disk
+              writes go through <code>udisks2</code> and polkit; on Windows, a small isolated helper requests UAC once per job.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Hashed passwords &amp; unique drives</h3>
+            <p>
+              Passwords only ever leave the app as cryptographic hashes. Every drive in a batch gets
+              fresh GPT GUIDs, <code>machine-id</code>, SSH host keys, and hostname so clones never collide.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <a class="brand-link" href="./" aria-label="hitch home">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/brand/wordmark/hitch-wordmark-light.svg">
+            <img class="wordmark wordmark-footer" src="assets/brand/wordmark/hitch-wordmark-ink.svg" alt="hitch" width="84" height="31">
+          </picture>
+        </a>
+        <div class="footer-links">
+          <a href="https://github.com/hitch-os/hitch" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/hitch-os/hitch/releases" rel="noopener noreferrer">Releases</a>
+          <a href="https://github.com/hitch-os/hitch/blob/main/LICENSE" rel="noopener noreferrer">Apache-2.0 License</a>
+          <a href="https://github.com/hitch-os/hitch/blob/main/NOTICE" rel="noopener noreferrer">Notice</a>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <p>Licensed under the <a href="https://github.com/hitch-os/hitch/blob/main/LICENSE" rel="noopener noreferrer">Apache License 2.0</a>.</p>
+        <p>Distribution and product names are trademarks of their respective owners. Hitch is not affiliated with or endorsed by any of them.</p>
+        <p>Hitch is developed with AI assistance (Claude). All code is reviewed by the maintainers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
