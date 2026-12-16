@@ -42,10 +42,29 @@
   themeLabel();
   themeBtn.addEventListener("click", function () {
     var next = root.dataset.theme === "dark" ? "light" : "dark";
-    if (!reduce) { root.classList.add("theming"); setTimeout(function () { root.classList.remove("theming"); }, 450); }
-    root.dataset.theme = next;
-    try { localStorage.setItem("hitch-theme", next); } catch (e) {}
-    themeLabel();
+    function flip() {
+      root.dataset.theme = next;
+      try { localStorage.setItem("hitch-theme", next); } catch (e) {}
+      themeLabel();
+    }
+    if (reduce) { flip(); return; }
+    // The new theme spreads out from the button as a circle, where the browser can.
+    if (document.startViewTransition) {
+      var r = themeBtn.getBoundingClientRect();
+      var x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      var t = document.startViewTransition(flip);
+      t.ready.then(function () {
+        root.animate(
+          { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + end + "px at " + x + "px " + y + "px)"] },
+          { duration: 620, easing: "cubic-bezier(.2, .8, .2, 1)", pseudoElement: "::view-transition-new(root)" }
+        );
+      }).catch(function () {});
+      return;
+    }
+    root.classList.add("theming");
+    setTimeout(function () { root.classList.remove("theming"); }, 450);
+    flip();
   });
   // Follow the system's setting until a choice is made here.
   if (window.matchMedia) {
