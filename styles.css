@@ -148,13 +148,13 @@ code { font-family: var(--mono); font-size: .9em; }
 .picker-menu .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
 .picker-menu small { margin-left: auto; color: var(--faint); font-size: 12px; }
 
-.counter { display: inline-flex; align-items: center; gap: .08em; vertical-align: baseline; }
+.counter { white-space: nowrap; }
 .counter output { min-width: .62em; text-align: center; font-variant-numeric: tabular-nums; display: inline-block; }
 .counter output.bump { animation: bump .3s var(--ease); }
 .count-btn {
   width: 1.3em; height: 1.3em; border-radius: 50%; border: 0; background: var(--soft-2); color: var(--ink);
   font-size: .42em; font-weight: 600; line-height: 1; cursor: pointer; display: inline-grid; place-items: center;
-  vertical-align: .55em; margin: 0 .12em; padding: 0; transition: background .15s, transform .15s;
+  vertical-align: .32em; margin: 0 .1em; padding: 0; transition: background .15s, transform .15s;
 }
 .count-btn:hover { background: var(--soft-3); }
 .count-btn:active { transform: scale(.9); }
@@ -164,12 +164,13 @@ code { font-family: var(--mono); font-size: .9em; }
 
 .stage { background: var(--surface); border-radius: 24px; box-shadow: 0 0 0 1px var(--line), 0 30px 80px -40px var(--shadow); padding: 20px 24px 18px; }
 .drives { --s: 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 16px calc(14px * var(--s)); min-height: calc(112px * var(--s)); padding: 8px 0 0; }
-.drives[data-size="l"] { --s: 1.6; }
-.drives[data-size="m"] { --s: 1.3; }
-.drive { position: relative; width: calc(104px * var(--s)); display: flex; flex-direction: column; align-items: center; animation: stepin .35s var(--ease) both; }
+.drives[data-size="l"] { --s: 1.4; }
+.drives[data-size="m"] { --s: 1.15; }
+.drives[data-size="s"] { --s: .88; }
+.drive { position: relative; width: calc(128px * var(--s)); display: flex; flex-direction: column; align-items: center; animation: stepin .35s var(--ease) both; }
 /* Drives lie flat, as in a product shot, port on the left; they fill left to right. Drawn at
    one size and scaled, so fewer drives show bigger. */
-.dev { position: relative; width: 104px; height: 64px; transform: scale(var(--s)); transform-origin: top center; margin-bottom: calc(64px * (var(--s) - 1)); }
+.dev { position: relative; width: 128px; height: 64px; transform: scale(var(--s)); transform-origin: top center; margin-bottom: calc(64px * (var(--s) - 1)); }
 .dev .body {
   position: absolute; right: 0; top: 50%; border-radius: 10px; overflow: hidden;
   background: linear-gradient(165deg, color-mix(in srgb, var(--tint, var(--soft-2)) 62%, #fff), var(--tint, var(--soft-2)) 55%, color-mix(in srgb, var(--tint, var(--soft-2)) 88%, #000));
@@ -183,34 +184,38 @@ code { font-family: var(--mono); font-size: .9em; }
 .dev .ok { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; opacity: 0; transform: scale(.6); transition: .3s var(--ease); z-index: 2; }
 .dev .ok svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 2px #0003); }
 .drive.is-done .ok { opacity: 1; transform: none; }
-.dev .cable { display: none; }
+.dev .cord { position: absolute; left: 0; top: 0; width: 128px; height: 64px; overflow: visible; color: var(--plug-2); }
+.dev .cord .wire { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.dev .cord .boot { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; }
+.dev .cord .head { fill: currentColor; }
+.dev .cord .tip { fill: var(--plug); }
 .dev .plug { position: absolute; top: 50%; background: linear-gradient(180deg, #e4e4e0, #b9b9b3); }
 /* USB stick: a metal plug and a slim body */
-.dev-stick .body { width: 74px; height: 28px; margin-top: -14px; border-radius: 7px; }
+.dev-stick .body { right: 10px; width: 74px; height: 28px; margin-top: -14px; border-radius: 7px; }
 .dev-stick .body::before { display: none; }
-.dev-stick .plug { right: 73px; width: 24px; height: 16px; margin-top: -8px; border-radius: 3px 0 0 3px; box-shadow: inset 0 0 0 1px #0000001a; }
+.dev-stick .plug { right: 83px; width: 24px; height: 16px; margin-top: -8px; border-radius: 3px 0 0 3px; box-shadow: inset 0 0 0 1px #0000001a; }
 .dev-stick .plug::before, .dev-stick .plug::after { content: ""; position: absolute; left: 8px; width: 6px; height: 3px; background: #0000004d; border-radius: 1px; }
 .dev-stick .plug::before { top: 3.5px; } .dev-stick .plug::after { bottom: 3.5px; }
 .dev-stick .led { right: 8px; top: 50%; margin-top: -2.5px; }
 /* Portable SSD: small, flat, very rounded */
-.dev-ssd .body { width: 66px; height: 46px; margin-top: -23px; border-radius: 14px; right: 19px; }
+.dev-ssd .body { width: 66px; height: 46px; margin-top: -23px; border-radius: 14px; }
 .dev-ssd .led { right: 10px; bottom: 9px; }
 /* External hard drive: a bigger box with a ridged end */
-.dev-hdd .body { width: 90px; height: 60px; margin-top: -30px; border-radius: 10px; right: 7px; }
+.dev-hdd .body { width: 90px; height: 60px; margin-top: -30px; border-radius: 10px; }
 .dev-hdd .body::after { content: ""; position: absolute; right: 10px; top: 10px; bottom: 10px; width: 14px; z-index: 1; background: repeating-linear-gradient(0deg, #0000001f 0 2px, transparent 2px 5px); border-radius: 2px; }
 .dev-hdd .led { left: 12px; bottom: 9px; }
 /* Bare 2.5" SATA drive with a USB-to-SATA adapter on its end */
-.dev-sata .body { width: 80px; height: 54px; margin-top: -27px; border-radius: 4px; right: 2px; }
+.dev-sata .body { width: 80px; height: 54px; margin-top: -27px; border-radius: 4px; }
 .dev-sata .body::before { display: none; }
 .dev-sata .body::after { content: ""; position: absolute; left: 12px; right: 10px; top: 10px; bottom: 10px; z-index: 1; border-radius: 3px; background: #ffffff4d; box-shadow: inset 0 0 0 1px #0000000d; }
-.dev-sata .plug { right: 81px; width: 16px; height: 30px; margin-top: -15px; border-radius: 4px 1px 1px 4px; background: linear-gradient(180deg, #4a4a52, #2c2c31); }
+.dev-sata .plug { right: 79px; width: 16px; height: 30px; margin-top: -15px; border-radius: 4px 1px 1px 4px; background: linear-gradient(180deg, #4a4a52, #2c2c31); }
 .dev-sata .plug::before { content: ""; position: absolute; left: 3px; top: 50%; width: 3px; height: 10px; margin-top: -5px; border-radius: 1px; background: #000a; }
 .dev-sata .led { right: 5px; top: 5px; width: 4px; height: 4px; }
 /* NVMe SSD in an aluminium enclosure: long and slim, with fins */
-.dev-nvme .body { width: 92px; height: 30px; margin-top: -15px; border-radius: 8px; right: 6px; }
+.dev-nvme .body { width: 92px; height: 30px; margin-top: -15px; border-radius: 8px; }
 .dev-nvme .body::after { content: ""; position: absolute; left: 16px; right: 18px; top: 8px; bottom: 8px; z-index: 1; background: repeating-linear-gradient(90deg, #0000001f 0 2px, transparent 2px 6px); }
 .dev-nvme .led { right: 7px; top: 50%; margin-top: -2.5px; }
-.drive .host { margin-top: 8px; font: 600 14px/1.2 var(--mono); color: var(--ink); }
+.drive .host { margin-top: 8px; font: 600 14px/1.2 var(--sans); color: var(--ink); }
 .drive .pct { font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; height: 16px; white-space: nowrap; }
 .stage-bar { display: flex; align-items: center; gap: 16px; border-top: 1px solid var(--track); margin-top: 18px; padding-top: 18px; }
 .stage-note { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }

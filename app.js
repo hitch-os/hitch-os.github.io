@@ -121,6 +121,19 @@
     ["sata", "SSD + SATA adapter"], ["nvme", "NVMe enclosure"], ["stick", "USB stick"],
     ["hdd", "External HDD"], ["ssd", "Portable SSD"]
   ];
+  // Where each kind's port is (x, from the left of a 128 x 64 box): its cable leaves there,
+  // droops, and ends in a plug lying on the desk.
+  var PORT = { ssd: 62, hdd: 38, sata: 33, nvme: 36 };
+  function cord(kind) {
+    var x = PORT[kind];
+    if (!x) return "";
+    var end = Math.max(16, x - 26);
+    return '<svg class="cord" viewBox="0 0 128 64" aria-hidden="true">' +
+      '<path class="wire" d="M' + x + ' 32 C' + (x - 14) + ' 32 ' + (x - 10) + ' 57 ' + (end + 2) + ' 57 L' + (end - 2) + ' 57"/>' +
+      '<path class="boot" d="M' + (x - 1) + ' 32 h-4"/>' +
+      '<rect class="head" x="' + (end - 13) + '" y="53" width="11" height="8" rx="2"/>' +
+      '<rect class="tip" x="' + (end - 19) + '" y="54.5" width="7" height="5" rx="1"/></svg>';
+  }
   function resetDrives() {
     clearInterval(state.timer);
     state.writing = false;
@@ -134,9 +147,9 @@
       var k = KINDS[i - 1];
       d.dataset.kind = k[1];
       d.title = k[1];
-      d.innerHTML = '<div class="dev dev-' + k[0] + '"><span class="plug"></span><div class="body"><div class="fill"></div><span class="led"></span>' +
+      d.innerHTML = '<div class="dev dev-' + k[0] + '">' + cord(k[0]) + '<span class="plug"></span><div class="body"><div class="fill"></div><span class="led"></span>' +
         '<span class="ok"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>' +
-        '<span class="host">lab-' + i + '</span><span class="pct">' + k[1] + '</span>';
+        '<span class="host">Drive ' + i + '</span><span class="pct">' + k[1] + '</span>';
       drivesEl.appendChild(d);
     }
     note.textContent = state.count === 1
