@@ -34,6 +34,29 @@
     el.style.setProperty("--tint", s.tint);
   }
 
+  /* ---------- light or dark ---------- */
+  var root = document.documentElement, themeBtn = $("#theme-btn");
+  function themeLabel() {
+    themeBtn.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  }
+  themeLabel();
+  themeBtn.addEventListener("click", function () {
+    var next = root.dataset.theme === "dark" ? "light" : "dark";
+    if (!reduce) { root.classList.add("theming"); setTimeout(function () { root.classList.remove("theming"); }, 450); }
+    root.dataset.theme = next;
+    try { localStorage.setItem("hitch-theme", next); } catch (e) {}
+    themeLabel();
+  });
+  // Follow the system's setting until a choice is made here.
+  if (window.matchMedia) {
+    var mq = matchMedia("(prefers-color-scheme: dark)");
+    var follow = function (e) {
+      try { if (localStorage.getItem("hitch-theme")) return; } catch (x) {}
+      root.dataset.theme = e.matches ? "dark" : "light"; themeLabel();
+    };
+    if (mq.addEventListener) mq.addEventListener("change", follow);
+  }
+
   /* ---------- nav ---------- */
   var nav = $(".nav");
   function onScroll() { nav.classList.toggle("is-scrolled", window.scrollY > 8); }
@@ -86,24 +109,34 @@
     out.classList.remove("bump"); void out.offsetWidth; out.classList.add("bump");
     minus.disabled = state.count === 1;
     plus.disabled = state.count === 8;
-    word.textContent = state.count === 1 ? "USB drive." : "USB drives.";
+    word.textContent = state.count === 1 ? "drive." : "drives.";
     resetDrives();
   }
   minus.addEventListener("click", function () { setCount(state.count - 1); });
   plus.addEventListener("click", function () { setCount(state.count + 1); });
 
+  /* A mix of what people really plug in, not only sticks. */
+  var KINDS = [
+    ["stick", "USB stick"], ["ssd", "Portable SSD"], ["hdd", "External HDD"],
+    ["sata", "SSD + SATA adapter"], ["nvme", "NVMe enclosure"], ["stick", "USB stick"],
+    ["hdd", "External HDD"], ["ssd", "Portable SSD"]
+  ];
   function resetDrives() {
     clearInterval(state.timer);
     state.writing = false;
     setAccent(stage, state.sys);
     drivesEl.innerHTML = "";
+    drivesEl.dataset.size = state.count <= 3 ? "l" : state.count <= 5 ? "m" : "s";
     for (var i = 1; i <= state.count; i++) {
       var d = document.createElement("div");
       d.className = "drive";
       d.style.animationDelay = (i - 1) * 40 + "ms";
-      d.innerHTML = '<div class="stick"><div class="plug"></div><div class="body"><div class="fill"></div><span class="led"></span>' +
-        '<span class="ok"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>' +
-        '<span class="host">lab-' + i + '</span><span class="pct"></span>';
+      var k = KINDS[i - 1];
+      d.dataset.kind = k[1];
+      d.title = k[1];
+      d.innerHTML = '<div class="dev dev-' + k[0] + '"><span class="plug"></span><div class="body"><div class="fill"></div><span class="led"></span>' +
+        '<span class="ok"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>' +
+        '<span class="host">lab-' + i + '</span><span class="pct">' + k[1] + '</span>';
       drivesEl.appendChild(d);
     }
     note.textContent = state.count === 1
@@ -129,7 +162,7 @@
       drives.forEach(function (d, i) {
         p[i] = Math.min(100, p[i] + (reduce ? 100 : speed[i] * 1.3));
         d.classList.toggle("is-writing", p[i] < 100);
-        $(".fill", d).style.height = p[i] + "%";
+        $(".fill", d).style.width = p[i] + "%";
         $(".pct", d).textContent = p[i] < 100 ? Math.floor(p[i]) + "%" : "checked";
         if (p[i] >= 100) { d.classList.add("is-done"); done++; }
       });
@@ -286,6 +319,13 @@
       pick(s.id);
       $(".hero").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
     });
+    if (s.id === "windows") {
+      var sep = document.createElement("p");
+      sep.className = "grid-sep";
+      sep.id = "grid-sep";
+      sep.textContent = "And for Windows";
+      grid.appendChild(sep);
+    }
     grid.appendChild(b);
   });
   $$(".filters .chip").forEach(function (c) {
@@ -296,6 +336,8 @@
         var s = byId[card.dataset.id];
         card.classList.toggle("is-hidden", f !== "all" && s.f.indexOf(f) < 0);
       });
+      var w = $('.card[data-id="windows"]', grid);
+      $("#grid-sep").classList.toggle("is-hidden", w.classList.contains("is-hidden"));
     });
   });
 
@@ -355,11 +397,56 @@
   sysDisk.addEventListener("click", nope);
   sysDisk.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); nope(); } });
   var cin = $("#confirm-in"), cbtn = $("#confirm-btn"), cnote = $("#confirm-note");
+  var target = $("#disk-target"), twhy = $("#target-why"), meter = $("#target-meter");
+  var TWHY = twhy.textContent, erasing = null;
+  function eraseReset() {
+    clearInterval(erasing); erasing = null;
+    target.classList.remove("is-writing", "is-installed");
+    target.classList.add("is-internal");
+    meter.style.width = "0";
+    twhy.textContent = TWHY;
+    cin.value = ""; cin.disabled = false;
+    cbtn.textContent = "Erase and install"; cbtn.disabled = true;
+    cbtn.classList.replace("btn-soft", "btn-danger");
+    cnote.textContent = "A demo. Nothing on this page can touch your drives.";
+  }
   cin.addEventListener("input", function () {
-    cbtn.disabled = cin.value.trim() !== "WD Blue SN580";
-    cnote.textContent = cbtn.disabled ? "A demo. Nothing on this page can touch your drives." : "That's the one. In the app, this would start.";
+    cbtn.disabled = cin.value.trim().toLowerCase() !== "wd blue sn580";
+    cnote.textContent = cbtn.disabled ? "A demo. Nothing on this page can touch your drives." : "That's the one. Press the button to watch.";
   });
-  cbtn.addEventListener("click", function () { cnote.textContent = "Just a demo. In the app, Hitch would now erase and install that drive, and nothing else."; });
+  cin.addEventListener("keydown", function (e) { if (e.key === "Enter" && !cbtn.disabled) cbtn.click(); });
+  cbtn.addEventListener("click", function () {
+    if (target.classList.contains("is-installed")) { eraseReset(); cin.focus(); return; }
+    if (erasing) return;
+    var name = state.sys.id === "windows" ? "Windows" : state.sys.name;
+    // The helper looks again just before writing; then the drive is erased, written and read back.
+    var steps = [
+      [6, "Checking again: not the disk this PC runs from", "Checking the drive one last time…"],
+      [22, "Erasing the whole disk", "Erasing WD Blue SN580…"],
+      [78, "Writing " + name, "Writing " + name + "…"],
+      [100, "Reading back and checking", "Reading it back to check…"]
+    ];
+    cin.disabled = true; cbtn.disabled = true;
+    target.classList.add("is-writing");
+    var p = 0, t0 = Date.now();
+    erasing = setInterval(function () {
+      p = reduce ? 100 : Math.min(100, (Date.now() - t0) / 40);
+      meter.style.width = p + "%";
+      var st = steps.filter(function (x) { return p <= x[0]; })[0] || steps[steps.length - 1];
+      twhy.textContent = "NVMe · 1 TB · " + st[1];
+      cnote.textContent = st[2] + " (just a demo)";
+      if (p >= 100) {
+        clearInterval(erasing); erasing = null;
+        target.classList.remove("is-writing", "is-internal");
+        target.classList.add("is-installed");
+        twhy.textContent = "NVMe · 1 TB · " + name + ", checked. The other disks weren't touched.";
+        cnote.textContent = "Done. In the app, that drive now boots " + name + ". Your PC's own disk was never on the list.";
+        cbtn.textContent = "Reset"; cbtn.disabled = false;
+        cbtn.classList.replace("btn-danger", "btn-soft");
+      }
+    }, 50);
+  });
+
 
   /* ---------- download tabs ---------- */
   function showTab(name) {
@@ -403,8 +490,6 @@
   function apply(rel) {
     if (!rel || !rel.tag_name) return;
     var v = rel.tag_name.replace(/^v/, "");
-    $("#dl-version").textContent = v;
-    $("#release-text").textContent = "Hitch " + v + " is out for Windows and Linux";
     $("#notes-link").href = rel.html_url || "https://github.com/hitch-os/hitch/releases/tag/" + rel.tag_name;
     (rel.assets || []).forEach(function (a) {
       Object.keys(MATCH).forEach(function (k) {

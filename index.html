@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hitch: a real Linux install on a USB drive, or on fifty</title>
   <meta name="description" content="Hitch installs a full, persistent Linux system (or Windows To Go) onto USB drives and spare internal drives, one or many at once, from Windows or Linux. Free and open source.">
-  <meta name="theme-color" content="#F7F7F5">
+  <meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+  <script>try{var t=localStorage.getItem("hitch-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -24,7 +26,7 @@
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="./" aria-label="hitch home"><img src="assets/brand/wordmark/hitch-wordmark-ink.svg" alt="hitch" width="78" height="26"></a>
+    <a class="brand" href="./" aria-label="hitch home"><img class="wm-ink" src="assets/brand/wordmark/hitch-wordmark-ink.svg" alt="hitch" width="78" height="26"><img class="wm-light" src="assets/brand/wordmark/hitch-wordmark-light.svg" alt="hitch" width="78" height="26"></a>
     <nav class="nav-links" aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#systems">Systems</a>
@@ -32,6 +34,10 @@
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-end">
+      <button class="theme" id="theme-btn" aria-label="Switch to dark mode" title="Light or dark">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor"/></svg>
+      </button>
       <a class="gh" href="https://github.com/hitch-os/hitch" aria-label="Hitch on GitHub">
         <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
         <span>GitHub</span>
@@ -46,7 +52,7 @@
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="wrap">
-    <a class="pill" href="#download" id="release-pill"><span class="pill-new">New</span> <span id="release-text">Hitch 0.1.0 is out for Windows and Linux</span> <span aria-hidden="true">›</span></a>
+    <a class="pill" href="#download" id="release-pill"><span class="pill-new">Free</span> <span id="release-text">Open source, for Windows and Linux</span> <span aria-hidden="true">›</span></a>
 
     <h1 class="hero-title">
       <span class="dim">Put</span>
@@ -56,13 +62,13 @@
         </button>
         <ul class="picker-menu" id="sys-menu" role="listbox" aria-label="System" hidden></ul>
       </span>
-      <br><span class="dim">on</span>
+      <span class="dim">on</span>
       <span class="counter">
         <button class="count-btn" id="count-minus" aria-label="One drive fewer">−</button>
         <output id="count-out" aria-live="polite">3</output>
         <button class="count-btn" id="count-plus" aria-label="One drive more">+</button>
       </span>
-      <span id="count-word">USB drives.</span>
+      <span id="count-word">drives.</span>
     </h1>
 
     <p class="hero-sub">A real, persistent install, not a live USB. Hitch builds it once on your PC and writes it to every drive at the same time. Each one boots on any PC, keeps your apps and files, and gets updates.</p>
@@ -253,9 +259,10 @@
         <span class="box is-checked" aria-hidden="true"></span>
         <div><b>SanDisk Extreme</b><small>USB · 128 GB</small></div>
       </div>
-      <div class="disk is-internal">
+      <div class="disk is-internal" id="disk-target">
         <span class="box is-checked" aria-hidden="true"></span>
-        <div><b>WD Blue SN580</b><small>NVMe · 1 TB · installing here erases the whole disk</small></div>
+        <div><b>WD Blue SN580</b><small id="target-why">NVMe · 1 TB · installing here erases the whole disk</small></div>
+        <span class="meter" id="target-meter"></span>
       </div>
       <div class="confirm">
         <label for="confirm-in">Type <b>WD Blue SN580</b> to erase it</label>
@@ -273,7 +280,7 @@
 <section class="download" id="download">
   <div class="wrap">
     <p class="eyebrow light">Download</p>
-    <h2 class="big light">Get Hitch <span id="dl-version">0.1.0</span></h2>
+    <h2 class="big light">Get Hitch</h2>
     <p class="lead light">Free and open source (Apache-2.0). Every release comes with SHA-256 checksums.</p>
 
     <div class="tabs" role="tablist" aria-label="Your system">
@@ -344,7 +351,7 @@ sudo pacman -Sy hitch</code></pre></div>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <img src="assets/brand/wordmark/hitch-wordmark-ink.svg" alt="hitch" width="66" height="22">
+    <a href="./" aria-label="hitch home"><img class="wm-ink" src="assets/brand/wordmark/hitch-wordmark-ink.svg" alt="hitch" width="66" height="22"><img class="wm-light" src="assets/brand/wordmark/hitch-wordmark-light.svg" alt="hitch" width="66" height="22"></a>
     <nav aria-label="Footer">
       <a href="https://github.com/hitch-os/hitch">GitHub</a>
       <a href="https://github.com/hitch-os/hitch/releases">Releases</a>
