@@ -106,7 +106,7 @@
       <article class="step" data-shot="2">
         <div class="dashes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <h2>Pick the drives</h2>
-        <p>One USB stick, a whole box of them, or a spare internal drive. Drives too small for the system are greyed out, and the disk your PC runs from is never on the list.</p>
+        <p>One USB stick, a whole box of them, a spare internal drive, or a virtual disk file (.vhdx, .qcow2, .vmdk) for your VMs. Drives too small for the system are greyed out, and the disk your PC runs from is never on the list.</p>
         <img class="shot-inline" src="assets/shots/2-drives.png" alt="Hitch's Drives screen with three USB drives selected" width="1375" height="800" loading="lazy">
       </article>
       <article class="step" data-shot="5">
@@ -334,6 +334,7 @@ sudo pacman -Sy hitch</code></pre></div>
       <details><summary>How fast does the drive need to be?</summary><p>Any drive of 16 GB or more works, but a running system reads and writes lots of small files. A good USB 3 stick or a small external SSD feels like a normal PC. Hitch warns you about slow drives.</p></details>
       <details><summary>Can each student get a drive with their own account?</summary><p>Yes. Choose “One per drive”, import a CSV of names (Hitch can generate passwords and save the list), and every drive gets its own account and name, like <code>lab-1</code> and <code>lab-2</code>.</p></details>
       <details><summary>Does Hitch host the systems it installs?</summary><p>No. Hitch downloads each ISO from the project's own servers and checks it, or uses one you already have, and builds everything on your PC. If you hand out drives to the public, check the distribution's trademark policy.</p></details>
+      <details><summary>Can I use it for virtual machines?</summary><p>Yes. On the Drives screen, choose “Save as a virtual disk” and pick a .vhdx (Hyper-V), .vmdk (VMware, VirtualBox), .qcow2 (QEMU, virt-manager, GNOME Boxes) or raw .img file. It gets its own IDs and account, just like a drive.</p></details>
       <details><summary>Is it free?</summary><p>Yes, and open source under the Apache-2.0 license. The code is on <a href="https://github.com/hitch-os/hitch">GitHub</a>.</p></details>
     </div>
   </div>
