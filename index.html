@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hitch: a real Linux install on a USB drive, or on fifty</title>
-  <meta name="description" content="Hitch installs a full, persistent Linux system (or Windows To Go) onto USB drives and spare internal drives, one or many at once, from Windows or Linux. Free and open source.">
+  <meta name="description" content="Free, open-source app for Windows and Linux that installs a full, persistent Ubuntu, Fedora, Debian, Mint, Arch or Windows To Go onto USB drives, many at once.">
   <meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
   <script>try{var t=localStorage.getItem("hitch-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -12,13 +12,116 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hitch">
+  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://hitch-os.github.io/">
   <meta property="og:title" content="Hitch: a real Linux install on a USB drive, or on fifty">
   <meta property="og:description" content="A full, persistent install that boots on any PC. Built once on your computer, written to every drive at once.">
   <meta property="og:image" content="https://hitch-os.github.io/social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="The hitch wordmark beside the app's screen for picking a system">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hitch: a real Linux install on a USB drive, or on fifty">
+  <meta name="twitter:description" content="A full, persistent install that boots on any PC. Built once on your computer, written to every drive at once.">
+  <meta name="twitter:image" content="https://hitch-os.github.io/social-preview.png">
+  <meta name="twitter:image:alt" content="The hitch wordmark beside the app's screen for picking a system">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://hitch-os.github.io/">
+  <script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Hitch",
+  "description": "Free, open-source app for Windows and Linux that installs a full, persistent Ubuntu, Fedora, Debian, Mint, Arch or Windows To Go onto USB drives, many at once.",
+  "url": "https://hitch-os.github.io/",
+  "downloadUrl": "https://github.com/hitch-os/hitch/releases/latest",
+  "image": "https://hitch-os.github.io/social-preview.png",
+  "screenshot": "https://hitch-os.github.io/assets/shots/1-system.png",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11, Linux",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "isAccessibleForFree": true,
+  "offers": {
+   "@type": "Offer",
+   "price": "0",
+   "priceCurrency": "USD"
+  },
+  "codeRepository": "https://github.com/hitch-os/hitch"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "How is this different from a live USB?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "A live USB starts fresh every time: whatever you install or save is gone after a restart, or squeezed into a small “persistence” file. Hitch makes a normal install, the same as installing onto a laptop's own disk. Apps, settings, files and updates all stay."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Will it change anything on my PC?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No. A Portable drive boots through the standard path for removable drives, so your PC's disk, boot menu and EFI partition are never touched. The one exception is “This PC only” mode, which adds the drive to that PC's boot menu, and only when you choose it."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Do I need to turn Secure Boot off?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "For most systems, no. Ubuntu and its flavours, Mint, Zorin, Debian, Fedora, openSUSE and Windows To Go boot with Secure Boot on. Pop!_OS, Kali, Arch, CachyOS and NixOS need it off, and Bazzite needs its key enrolled once. The app shows this on each system's card before you start."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "How fast does the drive need to be?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Any drive of 16 GB or more works, but a running system reads and writes lots of small files. A good USB 3 stick or a small external SSD feels like a normal PC. Hitch warns you about slow drives."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Can each student get a drive with their own account?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. Choose “One per drive”, import a CSV of names (Hitch can generate passwords and save the list), and every drive gets its own account and name, like lab-1 and lab-2."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Does Hitch host the systems it installs?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No. Hitch downloads each ISO from the project's own servers and checks it, or uses one you already have, and builds everything on your PC. If you hand out drives to the public, check the distribution's trademark policy."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Can I use it for virtual machines?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. On the Drives screen, choose “Save as a virtual disk” and pick a .vhdx (Hyper-V), .vmdk (VMware, VirtualBox), .qcow2 (QEMU, virt-manager, GNOME Boxes) or raw .img file. It gets its own IDs and account, just like a drive."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Is it free?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes, and open source under the Apache-2.0 license. The code is on GitHub."
+    }
+   }
+  ]
+ }
+]
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
