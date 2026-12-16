@@ -536,7 +536,7 @@
     for (var i = 0; i < list.length; i++) if (!list[i].draft && !list[i].prerelease) return list[i];
     return null;
   }
-  fetch("/hitch/updates.json").then(function (r) { if (!r.ok) throw 0; return r.json(); })
+  fetch("https://hitch-os.github.io/hitch/updates.json").then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(function (j) { var s = stable(j); if (!s) throw 0; apply(s); })
     .catch(function () {
       return fetch("https://api.github.com/repos/hitch-os/hitch/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
