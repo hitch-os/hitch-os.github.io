@@ -15,7 +15,7 @@
     { id: "arch", name: "Arch Linux", rel: "Rolling", eds: "12 desktops: KDE Plasma, GNOME, Hyprland, Sway, i3, COSMIC, Xfce and more", sb: "off", f: ["rolling"], tint: "#D2ECFA", accent: "#1793D1" },
     { id: "linuxmint", name: "Linux Mint", rel: "22.3 · 21.3 · LMDE 7", eds: "Cinnamon, MATE, Xfce, and LMDE", sb: "on", f: ["sb", "lts"], tint: "#DDEDCB", accent: "#559A2B" },
     { id: "bazzite", name: "Bazzite", rel: "Stable", eds: "KDE Plasma, GNOME, NVIDIA, and Deck / handheld", sb: "key", f: ["atomic", "gaming"], tint: "#E3D9FA", accent: "#8B5CF6" },
-    { id: "kali", name: "Kali Linux", rel: "2026.3", eds: "The live desktop, from your own ISO", sb: "off", f: ["rolling"], tint: "#D5E0F2", accent: "#2653A8" },
+    { id: "kali", name: "Kali Linux", rel: "2026.3", eds: "The live desktop", sb: "off", f: ["rolling"], tint: "#D5E0F2", accent: "#2653A8" },
     { id: "cachyos", name: "CachyOS", rel: "Rolling", eds: "11 desktops: KDE Plasma, GNOME, Hyprland, COSMIC, Sway and more", sb: "off", f: ["rolling", "gaming"], tint: "#C9EAE2", accent: "#0E9479" },
     { id: "popos", name: "Pop!_OS", rel: "26.04 · 24.04", eds: "Intel/AMD and NVIDIA graphics, with its own recovery partition", sb: "off", f: ["lts"], tint: "#CFEBEF", accent: "#1C96A5" },
     { id: "opensuse", name: "openSUSE", rel: "Tumbleweed · Leap 16.0", eds: "KDE Plasma, GNOME, Xfce", sb: "on", f: ["sb", "rolling"], tint: "#DFF0CF", accent: "#64A625" },
