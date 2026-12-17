@@ -44,7 +44,7 @@
     var next = root.dataset.theme === "dark" ? "light" : "dark";
     function flip() {
       root.dataset.theme = next;
-      try { localStorage.setItem("hitch-theme", next); } catch (e) {}
+      try { localStorage.setItem("hitch-theme", next); } catch (e) { }
       themeLabel();
     }
     if (reduce) { flip(); return; }
@@ -59,7 +59,7 @@
           { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + end + "px at " + x + "px " + y + "px)"] },
           { duration: 620, easing: "cubic-bezier(.2, .8, .2, 1)", pseudoElement: "::view-transition-new(root)" }
         );
-      }).catch(function () {});
+      }).catch(function () { });
       return;
     }
     root.classList.add("theming");
@@ -70,7 +70,7 @@
   if (window.matchMedia) {
     var mq = matchMedia("(prefers-color-scheme: dark)");
     var follow = function (e) {
-      try { if (localStorage.getItem("hitch-theme")) return; } catch (x) {}
+      try { if (localStorage.getItem("hitch-theme")) return; } catch (x) { }
       root.dataset.theme = e.matches ? "dark" : "light"; themeLabel();
     };
     if (mq.addEventListener) mq.addEventListener("change", follow);
@@ -270,7 +270,7 @@
 
   /* ---------- accounts ---------- */
   var acct = $("#acct");
-  var PEOPLE = [["amina", "Amina Rahman"], ["rafi", "Rafi Chowdhury"], ["chen", "Chen Wei"]];
+  var PEOPLE = [["arnova8g2_xda", "Morka"], ["suh4shini", "Suha Gaming"], ["celsoazevedo", "Celso"]];
   var WORDS = ["tulip", "cedar", "comet", "maple", "otter", "quartz", "willow", "ember", "harbor", "lilac"];
   function pw() { var a = new Uint8Array(3); window.crypto.getRandomValues(a); return WORDS[a[0] % 10] + "-" + WORDS[a[1] % 10] + "-" + (10 + a[2] % 90); }
   function showAccounts(mode) {
@@ -540,7 +540,7 @@
     .then(function (j) { var s = stable(j); if (!s) throw 0; apply(s); })
     .catch(function () {
       return fetch("https://api.github.com/repos/hitch-os/hitch/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
-        .then(function (r) { return r.ok ? r.json() : null; }).then(apply).catch(function () {});
+        .then(function (r) { return r.ok ? r.json() : null; }).then(apply).catch(function () { });
     });
 
   /* ---------- reveal headings as they come into view ---------- */

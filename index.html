@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hitch: a real Linux install on a USB drive, or on fifty</title>
-  <meta name="description" content="Free, open-source app for Windows and Linux that installs a full, persistent Ubuntu, Fedora, Debian, Mint, Arch or Windows To Go onto USB drives, many at once.">
+  <meta name="description"
+    content="Free, open-source app for Windows and Linux that installs a full, persistent Ubuntu, Fedora, Debian, Mint, Arch or Windows To Go onto USB drives, many at once.">
   <meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
-  <script>try{var t=localStorage.getItem("hitch-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script>try { var t = localStorage.getItem("hitch-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.theme = t } catch (e) { }</script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -16,14 +18,16 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://hitch-os.github.io/">
   <meta property="og:title" content="Hitch: a real Linux install on a USB drive, or on fifty">
-  <meta property="og:description" content="A full, persistent install that boots on any PC. Built once on your computer, written to every drive at once.">
+  <meta property="og:description"
+    content="A full, persistent install that boots on any PC. Built once on your computer, written to every drive at once.">
   <meta property="og:image" content="https://hitch-os.github.io/social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta property="og:image:alt" content="The hitch wordmark beside the app's screen for picking a system">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hitch: a real Linux install on a USB drive, or on fifty">
-  <meta name="twitter:description" content="A full, persistent install that boots on any PC. Built once on your computer, written to every drive at once.">
+  <meta name="twitter:description"
+    content="A full, persistent install that boots on any PC. Built once on your computer, written to every drive at once.">
   <meta name="twitter:image" content="https://hitch-os.github.io/social-preview.png">
   <meta name="twitter:image:alt" content="The hitch wordmark beside the app's screen for picking a system">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -124,346 +128,473 @@
   </script>
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-<a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="./" aria-label="hitch home"><img class="wm-ink" src="assets/brand/wordmark/hitch-wordmark-ink.svg" alt="hitch" width="78" height="26"><img class="wm-light" src="assets/brand/wordmark/hitch-wordmark-light.svg" alt="hitch" width="78" height="26"></a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#systems">Systems</a>
-      <a href="#safety">Safety</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <div class="nav-end">
-      <button class="theme" id="theme-btn" aria-label="Switch to dark mode" title="Light or dark">
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor"/></svg>
-      </button>
-      <a class="gh" href="https://github.com/hitch-os/hitch" aria-label="Hitch on GitHub">
-        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        <span>GitHub</span>
-      </a>
-      <a class="btn btn-ink btn-sm" href="#download">Download</a>
-    </div>
-  </div>
-</header>
-
-<main id="main">
-
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="wrap">
-    <a class="pill" href="#download" id="release-pill"><span class="pill-new">Free</span> <span id="release-text">Open source, for Windows and Linux</span> <span aria-hidden="true">›</span></a>
-
-    <h1 class="hero-title">
-      <span class="dim">Hitch</span>
-      <span class="picker">
-        <button class="picker-btn" id="sys-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="sys-menu">
-          <span id="sys-name">Ubuntu</span><svg viewBox="0 0 12 8" width="20" height="14" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="./" aria-label="hitch home"><img class="wm-ink"
+          src="assets/brand/wordmark/hitch-wordmark-ink.svg" alt="hitch" width="78" height="26"><img class="wm-light"
+          src="assets/brand/wordmark/hitch-wordmark-light.svg" alt="hitch" width="78" height="26"></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#systems">Systems</a>
+        <a href="#safety">Safety</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-end">
+        <button class="theme" id="theme-btn" aria-label="Switch to dark mode" title="Light or dark">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" fill="currentColor" />
+            <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path
+                d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
+            </g>
+          </svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor" />
+          </svg>
         </button>
-        <ul class="picker-menu" id="sys-menu" role="listbox" aria-label="System" hidden></ul>
-      </span>
-      <br><span class="dim">onto</span>
-      <span class="counter">
-        <button class="count-btn" id="count-minus" aria-label="One drive fewer">−</button>
-        <output id="count-out" aria-live="polite">3</output>
-        <button class="count-btn" id="count-plus" aria-label="One drive more">+</button>
-      </span>
-      <span id="count-word">drives.</span>
-    </h1>
-
-    <p class="hero-sub">A real, persistent install, not a live USB. Hitch builds it once on your PC and writes it to every drive at the same time. Each one boots on any PC, keeps your apps and files, and gets updates.</p>
-
-    <div class="stage" id="stage">
-      <div class="drives" id="drives"></div>
-      <div class="stage-bar">
-        <p class="stage-note" id="stage-note">Pick a system and how many drives, then press Write.</p>
-        <button class="btn btn-teal" id="write-btn">Write them</button>
+        <a class="gh" href="https://github.com/hitch-os/hitch" aria-label="Hitch on GitHub">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor"
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a class="btn btn-ink btn-sm" href="#download">Download</a>
       </div>
     </div>
+  </header>
 
-    <div class="hero-cta">
-      <a class="btn btn-ink btn-lg" id="dl-main" href="#download">Download Hitch</a>
-      <a class="btn btn-soft btn-lg" href="https://github.com/hitch-os/hitch">View on GitHub</a>
-      <p class="fine" id="dl-fine">Free and open source. For Windows 10/11 and Linux, 64-bit.</p>
-    </div>
-  </div>
-</section>
+  <main id="main">
 
-<section class="facts" aria-label="At a glance">
-  <div class="wrap facts-in">
-    <div><b>13</b><span>systems, 90+ editions</span></div>
-    <div><b>8</b><span>drives written at once</span></div>
-    <div><b>0</b><span>images hosted by us</span></div>
-    <div><b>2</b><span>hosts: Windows and Linux</span></div>
-  </div>
-</section>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="wrap">
+        <a class="pill" href="#download" id="release-pill"><span class="pill-new">Free</span> <span
+            id="release-text">Open source, for Windows and Linux</span> <span aria-hidden="true">›</span></a>
 
-<!-- ============ HOW IT WORKS (scroll story) ============ -->
-<section class="story" id="how">
-  <div class="wrap story-in">
-    <div class="story-steps">
-      <p class="eyebrow">How it works</p>
-      <article class="step" data-shot="1">
-        <div class="dashes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <h2>Pick a system</h2>
-        <p>Hitch lists the releases each project still supports and downloads the ISO from its own servers, then checks the checksum and the signature. Already have an ISO? Drop it on the window.</p>
-        <img class="shot-inline" src="assets/shots/1-system.png" alt="Hitch's System screen: cards for Ubuntu, Fedora, Debian, Arch Linux and more" width="1375" height="800" loading="lazy">
-      </article>
-      <article class="step" data-shot="2">
-        <div class="dashes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <h2>Pick the drives</h2>
-        <p>One USB stick, a whole box of them, a spare internal drive, or a virtual disk file (.vmdk, .vhdx, .vdi, .qcow2) for your VMs. Drives too small for the system are greyed out, and the disk your PC runs from is never on the list.</p>
-        <img class="shot-inline" src="assets/shots/2-drives.png" alt="Hitch's Drives screen with three USB drives selected" width="1375" height="800" loading="lazy">
-      </article>
-      <article class="step" data-shot="5">
-        <div class="dashes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <h2>Write them all at once</h2>
-        <p>The system is built once, on your own PC, then written to up to eight drives side by side. Each drive is read back and checked after writing.</p>
-        <img class="shot-inline" src="assets/shots/5-progress.png" alt="Hitch writing three drives at once" width="1375" height="800" loading="lazy">
-      </article>
-      <article class="step" data-shot="6">
-        <div class="dashes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <h2>Boot anywhere</h2>
-        <p>Plug a drive into any UEFI PC and pick it from the boot menu; Hitch shows the key for each brand. Your PC's own disk and boot menu stay untouched.</p>
-        <img class="shot-inline" src="assets/shots/6-done.png" alt="Hitch's Done screen: three drives ready, with boot menu keys" width="1375" height="800" loading="lazy">
-      </article>
-    </div>
-    <div class="story-stage" aria-hidden="true">
-      <div class="window">
-        <div class="window-body">
-          <img class="shot is-on" data-shot="1" src="assets/shots/1-system.png" alt="" width="1375" height="800">
-          <img class="shot" data-shot="2" src="assets/shots/2-drives.png" alt="" width="1375" height="800" loading="lazy">
-          <img class="shot" data-shot="5" src="assets/shots/5-progress.png" alt="" width="1375" height="800" loading="lazy">
-          <img class="shot" data-shot="6" src="assets/shots/6-done.png" alt="" width="1375" height="800" loading="lazy">
+        <h1 class="hero-title">
+          <span class="dim">Hitch</span>
+          <span class="picker">
+            <button class="picker-btn" id="sys-btn" aria-haspopup="listbox" aria-expanded="false"
+              aria-controls="sys-menu">
+              <span id="sys-name">Ubuntu</span><svg viewBox="0 0 12 8" width="20" height="14" aria-hidden="true">
+                <path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" />
+              </svg>
+            </button>
+            <ul class="picker-menu" id="sys-menu" role="listbox" aria-label="System" hidden></ul>
+          </span>
+          <br><span class="dim">onto</span>
+          <span class="counter">
+            <button class="count-btn" id="count-minus" aria-label="One drive fewer">−</button>
+            <output id="count-out" aria-live="polite">3</output>
+            <button class="count-btn" id="count-plus" aria-label="One drive more">+</button>
+          </span>
+          <span id="count-word">drives.</span>
+        </h1>
+
+        <p class="hero-sub">A real, persistent install, not a live USB. Hitch builds it once on your PC and writes it to
+          every drive at the same time. Each one boots on any PC, keeps your apps and files, and gets updates.</p>
+
+        <div class="stage" id="stage">
+          <div class="drives" id="drives"></div>
+          <div class="stage-bar">
+            <p class="stage-note" id="stage-note">Pick a system and how many drives, then press Write.</p>
+            <button class="btn btn-teal" id="write-btn">Write them</button>
+          </div>
+        </div>
+
+        <div class="hero-cta">
+          <a class="btn btn-ink btn-lg" id="dl-main" href="#download">Download Hitch</a>
+          <a class="btn btn-soft btn-lg" href="https://github.com/hitch-os/hitch">View on GitHub</a>
+          <p class="fine" id="dl-fine">Free and open source. For Windows 10/11 and Linux, 64-bit.</p>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- ============ EVERY DRIVE IS ITS OWN PC ============ -->
-<section class="band" id="identity">
-  <div class="wrap">
-    <p class="eyebrow">One build, many drives</p>
-    <h2 class="big">Every drive is its own computer.</h2>
-    <p class="lead">Plain copies of one image would all share the same IDs, which confuses PCs and networks. Hitch gives each drive its own disk IDs, machine ID, SSH keys and name, so thirty drives behave like thirty PCs.</p>
-    <div class="ids" id="ids"></div>
-    <div class="row-btns">
-      <button class="btn btn-ink" id="ids-add">Write another drive</button>
-      <button class="btn btn-soft" id="ids-reset">Start over</button>
-    </div>
-  </div>
-</section>
+    <section class="facts" aria-label="At a glance">
+      <div class="wrap facts-in">
+        <div><b>13</b><span>systems, 90+ editions</span></div>
+        <div><b>8</b><span>drives written at once</span></div>
+        <div><b>0</b><span>images hosted by us</span></div>
+        <div><b>2</b><span>hosts: Windows and Linux</span></div>
+      </div>
+    </section>
 
-<!-- ============ ACCOUNTS ============ -->
-<section class="split" id="accounts">
-  <div class="wrap split-in">
-    <div>
-      <p class="eyebrow">Accounts</p>
-      <h2 class="big">Set up the people, too.</h2>
-      <p class="lead">One account on every drive, a different one on each (import a CSV, and Hitch can make up the passwords), or let whoever gets the drive pick their own on first start. Passwords never leave the app; only their hashes do.</p>
-      <div class="seg" role="group" aria-label="Account mode">
-        <button aria-pressed="false" data-mode="ask">Ask on first start</button>
-        <button aria-pressed="false" data-mode="same">Same for all</button>
-        <button aria-pressed="true" data-mode="each">One per drive</button>
-      </div>
-    </div>
-    <div class="acct" id="acct" aria-live="polite"></div>
-  </div>
-</section>
-
-<!-- ============ LANGUAGE ============ -->
-<section class="split split-alt" id="language">
-  <div class="wrap split-in">
-    <div class="greet" aria-live="polite">
-      <p class="greet-word" id="greet-word">Welcome</p>
-      <dl class="greet-meta">
-        <div><dt>Language</dt><dd id="greet-lang">English (US)</dd></div>
-        <div><dt>Keyboard</dt><dd id="greet-kb">us</dd></div>
-        <div><dt>Time zone</dt><dd id="greet-tz">America/New_York</dd></div>
-      </dl>
-    </div>
-    <div>
-      <p class="eyebrow">Language and time</p>
-      <h2 class="big">It speaks their language from the first start.</h2>
-      <p class="lead">Pick the language, keyboard and time zone in Hitch. The language packs are built into the drive, so the first start doesn't have to download them, even offline.</p>
-      <div class="chips" id="lang-chips"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SYSTEMS ============ -->
-<section class="systems" id="systems">
-  <div class="wrap">
-    <p class="eyebrow">Systems</p>
-    <h2 class="big">13 systems, straight from the source.</h2>
-    <p class="lead">Each one is built from the project's official ISO and boot-tested in a fresh UEFI PC, in a language other than English. Click one to try it at the top.</p>
-    <div class="filters" role="group" aria-label="Filter systems">
-      <button class="chip is-on" aria-pressed="true" data-filter="all">All</button>
-      <button class="chip" aria-pressed="false" data-filter="sb">Secure Boot on</button>
-      <button class="chip" aria-pressed="false" data-filter="lts">Long-term support</button>
-      <button class="chip" aria-pressed="false" data-filter="rolling">Rolling</button>
-      <button class="chip" aria-pressed="false" data-filter="atomic">Atomic</button>
-      <button class="chip" aria-pressed="false" data-filter="gaming">Gaming</button>
-    </div>
-    <div class="grid" id="grid"></div>
-    <p class="fine center">Releases that haven't been boot-tested yet are still offered in the app, marked “Untested”.</p>
-  </div>
-</section>
-
-<!-- ============ BRING YOUR OWN ISO ============ -->
-<section class="band" id="iso">
-  <div class="wrap iso-in">
-    <div>
-      <p class="eyebrow">Your own ISO</p>
-      <h2 class="big">Already downloaded one? Bring it.</h2>
-      <p class="lead">Drop an ISO on the window and Hitch works out what it is, whatever the file is called. Try one below, or drop your own here: it stays on your computer, and this page only reads its name.</p>
-      <div class="chips">
-        <button class="chip" data-iso="download (3).iso">download (3).iso</button>
-        <button class="chip" data-iso="Fedora-KDE-Desktop-Live-45-1.2.x86_64.iso">Fedora-KDE-Desktop-Live-45.iso</button>
-        <button class="chip" data-iso="Win11_25H2_English_x64.iso">Win11_25H2_English_x64.iso</button>
-        <button class="chip" data-iso="mint-for-grandma-FINAL-v2.iso">mint-for-grandma-FINAL-v2.iso</button>
-      </div>
-    </div>
-    <div class="drop" id="drop" aria-live="polite">
-      <div class="drop-icon" aria-hidden="true">
-        <svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="24" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
-      </div>
-      <p class="drop-title" id="drop-title">Drop an ISO here</p>
-      <p class="drop-sub" id="drop-sub">or pick one on the left</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SAFETY ============ -->
-<section class="split" id="safety">
-  <div class="wrap split-in">
-    <div>
-      <p class="eyebrow">Safety</p>
-      <h2 class="big">Your own disk is never a choice.</h2>
-      <p class="lead">The disk your PC runs from can't be picked, and a separate helper checks every target again just before it writes. Erasing an internal drive takes one more step: you type its name.</p>
-      <ul class="ticks">
-        <li>ISOs only from each project's own servers, with checksums and signatures checked</li>
-        <li>Built on your PC. Hitch never hosts or changes anyone's images</li>
-        <li>Every drive read back and checked after writing</li>
-        <li>No telemetry. The app only talks to the distros, GitHub and, on Windows, Alpine Linux (for its builder VM)</li>
-      </ul>
-    </div>
-    <div class="disks">
-      <div class="disk is-locked" id="disk-sys" role="button" tabindex="0" aria-disabled="true">
-        <span class="lock" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
-        <div><b>Samsung 990 PRO</b><small id="sys-why">NVMe · 1 TB · your PC is running from this one</small></div>
-      </div>
-      <div class="disk">
-        <span class="box is-checked" aria-hidden="true"></span>
-        <div><b>SanDisk Extreme</b><small>USB · 128 GB</small></div>
-      </div>
-      <div class="disk is-internal" id="disk-target">
-        <span class="box is-checked" aria-hidden="true"></span>
-        <div><b>WD Blue SN580</b><small id="target-why">NVMe · 1 TB · installing here erases the whole disk</small></div>
-        <span class="meter" id="target-meter"></span>
-      </div>
-      <div class="confirm">
-        <label for="confirm-in">Type <b>WD Blue SN580</b> to erase it</label>
-        <div class="confirm-row">
-          <input id="confirm-in" autocomplete="off" spellcheck="false" placeholder="WD Blue SN580">
-          <button class="btn btn-danger" id="confirm-btn" disabled>Erase and install</button>
+    <!-- ============ HOW IT WORKS (scroll story) ============ -->
+    <section class="story" id="how">
+      <div class="wrap story-in">
+        <div class="story-steps">
+          <p class="eyebrow">How it works</p>
+          <article class="step" data-shot="1">
+            <div class="dashes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <h2>Pick a system</h2>
+            <p>Hitch lists the releases each project still supports and downloads the ISO from its own servers, then
+              checks the checksum and the signature. Already have an ISO? Drop it on the window.</p>
+            <img class="shot-inline" src="assets/shots/1-system.png"
+              alt="Hitch's System screen: cards for Ubuntu, Fedora, Debian, Arch Linux and more" width="1375"
+              height="800" loading="lazy">
+          </article>
+          <article class="step" data-shot="2">
+            <div class="dashes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <h2>Pick the drives</h2>
+            <p>One USB stick, a whole box of them, a spare internal drive, or a virtual disk file (.vmdk, .vhdx, .vdi,
+              .qcow2) for your VMs. Drives too small for the system are greyed out, and the disk your PC runs from is
+              never on the list.</p>
+            <img class="shot-inline" src="assets/shots/2-drives.png"
+              alt="Hitch's Drives screen with three USB drives selected" width="1375" height="800" loading="lazy">
+          </article>
+          <article class="step" data-shot="5">
+            <div class="dashes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <h2>Write them all at once</h2>
+            <p>The system is built once, on your own PC, then written to up to eight drives side by side. Each drive is
+              read back and checked after writing.</p>
+            <img class="shot-inline" src="assets/shots/5-progress.png" alt="Hitch writing three drives at once"
+              width="1375" height="800" loading="lazy">
+          </article>
+          <article class="step" data-shot="6">
+            <div class="dashes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <h2>Boot anywhere</h2>
+            <p>Plug a drive into any UEFI PC and pick it from the boot menu; Hitch shows the key for each brand. Your
+              PC's own disk and boot menu stay untouched.</p>
+            <img class="shot-inline" src="assets/shots/6-done.png"
+              alt="Hitch's Done screen: three drives ready, with boot menu keys" width="1375" height="800"
+              loading="lazy">
+          </article>
         </div>
-        <p class="fine" id="confirm-note">A demo. Nothing on this page can touch your drives.</p>
+        <div class="story-stage" aria-hidden="true">
+          <div class="window">
+            <div class="window-body">
+              <img class="shot is-on" data-shot="1" src="assets/shots/1-system.png" alt="" width="1375" height="800">
+              <img class="shot" data-shot="2" src="assets/shots/2-drives.png" alt="" width="1375" height="800"
+                loading="lazy">
+              <img class="shot" data-shot="5" src="assets/shots/5-progress.png" alt="" width="1375" height="800"
+                loading="lazy">
+              <img class="shot" data-shot="6" src="assets/shots/6-done.png" alt="" width="1375" height="800"
+                loading="lazy">
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- ============ DOWNLOAD ============ -->
-<section class="download" id="download">
-  <div class="wrap">
-    <p class="eyebrow light">Download</p>
-    <h2 class="big light">Get Hitch</h2>
-    <p class="lead light">Free and open source (Apache-2.0). Every release comes with SHA-256 checksums.</p>
-
-    <div class="tabs" role="tablist" aria-label="Your system">
-      <button role="tab" id="tab-windows" aria-controls="panel-windows" data-tab="windows">Windows</button>
-      <button role="tab" id="tab-apt" aria-controls="panel-apt" data-tab="apt">Ubuntu, Debian, Mint</button>
-      <button role="tab" id="tab-dnf" aria-controls="panel-dnf" data-tab="dnf">Fedora</button>
-      <button role="tab" id="tab-zypper" aria-controls="panel-zypper" data-tab="zypper">openSUSE</button>
-      <button role="tab" id="tab-pacman" aria-controls="panel-pacman" data-tab="pacman">Arch, CachyOS</button>
-      <button role="tab" id="tab-appimage" aria-controls="panel-appimage" data-tab="appimage">Any Linux</button>
-    </div>
-
-    <div class="panel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" data-panel="windows">
-      <div class="dl-row">
-        <a class="btn btn-paper btn-lg" data-asset="win-setup" href="https://github.com/hitch-os/hitch/releases/latest">Download Setup.exe</a>
-        <a class="btn btn-ghost btn-lg" data-asset="win-zip" href="https://github.com/hitch-os/hitch/releases/latest/download/hitch-windows-x64.zip">Portable .zip</a>
+    <!-- ============ EVERY DRIVE IS ITS OWN PC ============ -->
+    <section class="band" id="identity">
+      <div class="wrap">
+        <p class="eyebrow">One build, many drives</p>
+        <h2 class="big">Every drive is its own computer.</h2>
+        <p class="lead">Plain copies of one image would all share the same IDs, which confuses PCs and networks. Hitch
+          gives each drive its own disk IDs, machine ID, SSH keys and name, so thirty drives behave like thirty PCs.</p>
+        <div class="ids" id="ids"></div>
+        <div class="row-btns">
+          <button class="btn btn-ink" id="ids-add">Write another drive</button>
+          <button class="btn btn-soft" id="ids-reset">Start over</button>
+        </div>
       </div>
-      <p class="fine light">Windows 10 or 11, 64-bit. Builds run in a small virtual machine that comes with Hitch, so there's nothing else to install (no WSL). Hitch keeps itself up to date.</p>
-    </div>
-    <div class="panel" role="tabpanel" id="panel-apt" aria-labelledby="tab-apt" data-panel="apt" hidden>
-      <div class="code"><button class="copy">Copy</button><pre><code>curl -fsSL https://hitch-os.github.io/hitch/apt/hitch.gpg | sudo tee /usr/share/keyrings/hitch-archive-keyring.gpg >/dev/null
+    </section>
+
+    <!-- ============ ACCOUNTS ============ -->
+    <section class="split" id="accounts">
+      <div class="wrap split-in">
+        <div>
+          <p class="eyebrow">Accounts</p>
+          <h2 class="big">Set up the people, too.</h2>
+          <p class="lead">One account on every drive, a different one on each (import a CSV, and Hitch can make up the
+            passwords), or let whoever gets the drive pick their own on first start. Passwords never leave the app; only
+            their hashes do.</p>
+          <div class="seg" role="group" aria-label="Account mode">
+            <button aria-pressed="false" data-mode="ask">Ask on first start</button>
+            <button aria-pressed="false" data-mode="same">Same for all</button>
+            <button aria-pressed="true" data-mode="each">One per drive</button>
+          </div>
+        </div>
+        <div class="acct" id="acct" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ LANGUAGE ============ -->
+    <section class="split split-alt" id="language">
+      <div class="wrap split-in">
+        <div class="greet" aria-live="polite">
+          <p class="greet-word" id="greet-word">Welcome</p>
+          <dl class="greet-meta">
+            <div>
+              <dt>Language</dt>
+              <dd id="greet-lang">English (US)</dd>
+            </div>
+            <div>
+              <dt>Keyboard</dt>
+              <dd id="greet-kb">us</dd>
+            </div>
+            <div>
+              <dt>Time zone</dt>
+              <dd id="greet-tz">America/New_York</dd>
+            </div>
+          </dl>
+        </div>
+        <div>
+          <p class="eyebrow">Language and time</p>
+          <h2 class="big">It speaks their language from the first start.</h2>
+          <p class="lead">Pick the language, keyboard and time zone in Hitch. The language packs are built into the
+            drive, so the first start doesn't have to download them, even offline.</p>
+          <div class="chips" id="lang-chips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SYSTEMS ============ -->
+    <section class="systems" id="systems">
+      <div class="wrap">
+        <p class="eyebrow">Systems</p>
+        <h2 class="big">13 systems, straight from the source.</h2>
+        <p class="lead">Each one is built from the project's official ISO and boot-tested in a fresh UEFI PC, in a
+          language other than English. Click one to try it at the top.</p>
+        <div class="filters" role="group" aria-label="Filter systems">
+          <button class="chip is-on" aria-pressed="true" data-filter="all">All</button>
+          <button class="chip" aria-pressed="false" data-filter="sb">Secure Boot on</button>
+          <button class="chip" aria-pressed="false" data-filter="lts">Long-term support</button>
+          <button class="chip" aria-pressed="false" data-filter="rolling">Rolling</button>
+          <button class="chip" aria-pressed="false" data-filter="atomic">Atomic</button>
+          <button class="chip" aria-pressed="false" data-filter="gaming">Gaming</button>
+        </div>
+        <div class="grid" id="grid"></div>
+        <p class="fine center">Releases that haven't been boot-tested yet are still offered in the app, marked
+          “Untested”.</p>
+      </div>
+    </section>
+
+    <!-- ============ BRING YOUR OWN ISO ============ -->
+    <section class="band" id="iso">
+      <div class="wrap iso-in">
+        <div>
+          <p class="eyebrow">Your own ISO</p>
+          <h2 class="big">Already downloaded one? Bring it.</h2>
+          <p class="lead">Drop an ISO on the window and Hitch works out what it is, whatever the file is called. Try one
+            below, or drop your own here: it stays on your computer, and this page only reads its name.</p>
+          <div class="chips">
+            <button class="chip" data-iso="download (3).iso">download (3).iso</button>
+            <button class="chip"
+              data-iso="Fedora-KDE-Desktop-Live-45-1.2.x86_64.iso">Fedora-KDE-Desktop-Live-45.iso</button>
+            <button class="chip" data-iso="Win11_25H2_English_x64.iso">Win11_25H2_English_x64.iso</button>
+            <button class="chip" data-iso="mint-for-grandma-FINAL-v2.iso">mint-for-grandma-FINAL-v2.iso</button>
+          </div>
+        </div>
+        <div class="drop" id="drop" aria-live="polite">
+          <div class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="44" height="44">
+              <circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="2.5" />
+              <circle cx="24" cy="24" r="5" fill="none" stroke="currentColor" stroke-width="2.5" />
+            </svg>
+          </div>
+          <p class="drop-title" id="drop-title">Drop an ISO here</p>
+          <p class="drop-sub" id="drop-sub">or pick one on the left</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SAFETY ============ -->
+    <section class="split" id="safety">
+      <div class="wrap split-in">
+        <div>
+          <p class="eyebrow">Safety</p>
+          <h2 class="big">Your own disk is never a choice.</h2>
+          <p class="lead">The disk your PC runs from can't be picked, and a separate helper checks every target again
+            just before it writes. Erasing an internal drive takes one more step: you type its name.</p>
+          <ul class="ticks">
+            <li>ISOs only from each project's own servers, with checksums and signatures checked</li>
+            <li>Built on your PC. Hitch never hosts or changes anyone's images</li>
+            <li>Every drive read back and checked after writing</li>
+            <li>No telemetry. The app only talks to the distros, GitHub and, on Windows, Alpine Linux (for its builder
+              VM)</li>
+          </ul>
+        </div>
+        <div class="disks">
+          <div class="disk is-locked" id="disk-sys" role="button" tabindex="0" aria-disabled="true">
+            <span class="lock" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16">
+                <rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor" />
+                <path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6" />
+              </svg></span>
+            <div><b>Samsung 990 PRO</b><small id="sys-why">NVMe · 1 TB · your PC is running from this one</small></div>
+          </div>
+          <div class="disk">
+            <span class="box is-checked" aria-hidden="true"></span>
+            <div><b>SanDisk Extreme</b><small>USB · 128 GB</small></div>
+          </div>
+          <div class="disk is-internal" id="disk-target">
+            <span class="box is-checked" aria-hidden="true"></span>
+            <div><b>WD Blue SN580</b><small id="target-why">NVMe · 1 TB · installing here erases the whole disk</small>
+            </div>
+            <span class="meter" id="target-meter"></span>
+          </div>
+          <div class="confirm">
+            <label for="confirm-in">Type <b>WD Blue SN580</b> to erase it</label>
+            <div class="confirm-row">
+              <input id="confirm-in" autocomplete="off" spellcheck="false" placeholder="WD Blue SN580">
+              <button class="btn btn-danger" id="confirm-btn" disabled>Erase and install</button>
+            </div>
+            <p class="fine" id="confirm-note">A demo. Nothing on this page can touch your drives.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DOWNLOAD ============ -->
+    <section class="download" id="download">
+      <div class="wrap">
+        <p class="eyebrow light">Download</p>
+        <h2 class="big light">Get Hitch</h2>
+        <p class="lead light">Free and open source (Apache-2.0). Every release comes with SHA-256 checksums.</p>
+
+        <div class="tabs" role="tablist" aria-label="Your system">
+          <button role="tab" id="tab-windows" aria-controls="panel-windows" data-tab="windows">Windows</button>
+          <button role="tab" id="tab-apt" aria-controls="panel-apt" data-tab="apt">Ubuntu, Debian, Mint</button>
+          <button role="tab" id="tab-dnf" aria-controls="panel-dnf" data-tab="dnf">Fedora</button>
+          <button role="tab" id="tab-zypper" aria-controls="panel-zypper" data-tab="zypper">openSUSE</button>
+          <button role="tab" id="tab-pacman" aria-controls="panel-pacman" data-tab="pacman">Arch, CachyOS</button>
+          <button role="tab" id="tab-appimage" aria-controls="panel-appimage" data-tab="appimage">Any Linux</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" data-panel="windows">
+          <div class="dl-row">
+            <a class="btn btn-paper btn-lg" data-asset="win-setup"
+              href="https://github.com/hitch-os/hitch/releases/latest">Download Setup.exe</a>
+            <a class="btn btn-ghost btn-lg" data-asset="win-zip"
+              href="https://github.com/hitch-os/hitch/releases/latest/download/hitch-windows-x64.zip">Portable .zip</a>
+          </div>
+          <p class="fine light">Windows 10 or 11, 64-bit. Builds run in a small virtual machine that comes with Hitch,
+            so there's nothing else to install (no WSL). Hitch keeps itself up to date.</p>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-apt" aria-labelledby="tab-apt" data-panel="apt" hidden>
+          <div class="code"><button class="copy">Copy</button>
+            <pre><code>curl -fsSL https://hitch-os.github.io/hitch/apt/hitch.gpg | sudo tee /usr/share/keyrings/hitch-archive-keyring.gpg >/dev/null
 echo "deb [arch=amd64 signed-by=/usr/share/keyrings/hitch-archive-keyring.gpg] https://hitch-os.github.io/hitch/apt stable main" | sudo tee /etc/apt/sources.list.d/hitch.list >/dev/null
-sudo apt update &amp;&amp; sudo apt install hitch-os</code></pre></div>
-      <p class="fine light">Also for Zorin OS, Pop!_OS, LMDE and Kali. Hitch then updates with the rest of your system. Or get the <a data-asset="linux-deb" href="https://github.com/hitch-os/hitch/releases/latest">.deb</a>.</p>
-    </div>
-    <div class="panel" role="tabpanel" id="panel-dnf" aria-labelledby="tab-dnf" data-panel="dnf" hidden>
-      <div class="code"><button class="copy">Copy</button><pre><code>sudo curl -fsSL https://hitch-os.github.io/hitch/rpm/hitch.repo -o /etc/yum.repos.d/hitch.repo
-sudo dnf install hitch-os</code></pre></div>
-      <p class="fine light">Or get the <a data-asset="linux-rpm" href="https://github.com/hitch-os/hitch/releases/latest">.rpm</a>.</p>
-    </div>
-    <div class="panel" role="tabpanel" id="panel-zypper" aria-labelledby="tab-zypper" data-panel="zypper" hidden>
-      <div class="code"><button class="copy">Copy</button><pre><code>sudo zypper addrepo --refresh https://hitch-os.github.io/hitch/rpm/hitch.repo
+sudo apt update &amp;&amp; sudo apt install hitch-os</code></pre>
+          </div>
+          <p class="fine light">Also for Zorin OS, Pop!_OS, LMDE and Kali. Hitch then updates with the rest of your
+            system. Or get the <a data-asset="linux-deb"
+              href="https://github.com/hitch-os/hitch/releases/latest">.deb</a>.</p>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-dnf" aria-labelledby="tab-dnf" data-panel="dnf" hidden>
+          <div class="code"><button class="copy">Copy</button>
+            <pre><code>sudo curl -fsSL https://hitch-os.github.io/hitch/rpm/hitch.repo -o /etc/yum.repos.d/hitch.repo
+sudo dnf install hitch-os</code></pre>
+          </div>
+          <p class="fine light">Or get the <a data-asset="linux-rpm"
+              href="https://github.com/hitch-os/hitch/releases/latest">.rpm</a>.</p>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-zypper" aria-labelledby="tab-zypper" data-panel="zypper" hidden>
+          <div class="code"><button class="copy">Copy</button>
+            <pre><code>sudo zypper addrepo --refresh https://hitch-os.github.io/hitch/rpm/hitch.repo
 sudo zypper --gpg-auto-import-keys refresh
-sudo zypper install hitch-os</code></pre></div>
-    </div>
-    <div class="panel" role="tabpanel" id="panel-pacman" aria-labelledby="tab-pacman" data-panel="pacman" hidden>
-      <div class="code"><button class="copy">Copy</button><pre><code>curl -fsSL https://hitch-os.github.io/hitch/arch/hitch.asc | sudo pacman-key --add -
+sudo zypper install hitch-os</code></pre>
+          </div>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-pacman" aria-labelledby="tab-pacman" data-panel="pacman" hidden>
+          <div class="code"><button class="copy">Copy</button>
+            <pre><code>curl -fsSL https://hitch-os.github.io/hitch/arch/hitch.asc | sudo pacman-key --add -
 sudo pacman-key --lsign-key "$(curl -fsSL https://hitch-os.github.io/hitch/arch/hitch.asc | gpg --show-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')"
 printf '\n[hitch]\nServer = https://hitch-os.github.io/hitch/arch/$arch\n' | sudo tee -a /etc/pacman.conf >/dev/null
-sudo pacman -Sy hitch-os</code></pre></div>
+sudo pacman -Sy hitch-os</code></pre>
+          </div>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-appimage" aria-labelledby="tab-appimage" data-panel="appimage"
+          hidden>
+          <div class="code"><button class="copy">Copy</button>
+            <pre><code>curl -fsSL https://hitch-os.github.io/hitch/install.sh | sh</code></pre>
+          </div>
+          <p class="fine light">Installs the AppImage for your user (no root needed) and keeps it up to date. Or
+            download the <a data-asset="linux-appimage"
+              href="https://github.com/hitch-os/hitch/releases/latest">AppImage</a> or the <a data-asset="linux-tar"
+              href="https://github.com/hitch-os/hitch/releases/latest/download/hitch-linux-x86_64.tar.gz">.tar.gz</a>
+            yourself.</p>
+        </div>
+
+        <p class="fine light dl-foot"><a id="notes-link"
+            href="https://github.com/hitch-os/hitch/releases/latest">Release notes</a> · <a data-asset="checksums"
+            href="https://github.com/hitch-os/hitch/releases/latest">SHA256SUMS</a> · <a
+            href="https://github.com/hitch-os/hitch/releases">All releases</a></p>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq">
+      <div class="wrap faq-in">
+        <h2 class="big">Questions</h2>
+        <div class="qs">
+          <details>
+            <summary>How is this different from a live USB?</summary>
+            <p>A live USB starts fresh every time: whatever you install or save is gone after a restart, or squeezed
+              into a small “persistence” file. Hitch makes a normal install, the same as installing onto a laptop's own
+              disk. Apps, settings, files and updates all stay.</p>
+          </details>
+          <details>
+            <summary>Will it change anything on my PC?</summary>
+            <p>No. A Portable drive boots through the standard path for removable drives, so your PC's disk, boot menu
+              and EFI partition are never touched. The one exception is “This PC only” mode, which adds the drive to
+              that PC's boot menu, and only when you choose it.</p>
+          </details>
+          <details>
+            <summary>Do I need to turn Secure Boot off?</summary>
+            <p>For most systems, no. Ubuntu and its flavours, Mint, Zorin, Debian, Fedora, openSUSE and Windows To Go
+              boot with Secure Boot on. Pop!_OS, Kali, Arch, CachyOS and NixOS need it off, and Bazzite needs its key
+              enrolled once. The app shows this on each system's card before you start.</p>
+          </details>
+          <details>
+            <summary>How fast does the drive need to be?</summary>
+            <p>Any drive of 16 GB or more works, but a running system reads and writes lots of small files. A good USB 3
+              stick or a small external SSD feels like a normal PC. Hitch warns you about slow drives.</p>
+          </details>
+          <details>
+            <summary>Can each student get a drive with their own account?</summary>
+            <p>Yes. Choose “One per drive”, import a CSV of names (Hitch can generate passwords and save the list), and
+              every drive gets its own account and name, like <code>lab-1</code> and <code>lab-2</code>.</p>
+          </details>
+          <details>
+            <summary>Does Hitch host the systems it installs?</summary>
+            <p>No. Hitch downloads each ISO from the project's own servers and checks it, or uses one you already have,
+              and builds everything on your PC. If you hand out drives to the public, check the distribution's trademark
+              policy.</p>
+          </details>
+          <details>
+            <summary>Can I use it for virtual machines?</summary>
+            <p>Yes. On the Drives screen, choose “Save as a virtual disk” and pick a .vmdk (VMware, VirtualBox, QEMU),
+              .vhdx (Hyper-V), .vdi (VirtualBox), .qcow2 (QEMU, virt-manager, GNOME Boxes) or raw .img file. It gets its
+              own IDs and account, just like a drive. Already have a disk image? “Copy a disk image” puts an exact copy
+              on as many drives as you like.</p>
+          </details>
+          <details>
+            <summary>Is it free?</summary>
+            <p>Yes, and open source under the Apache-2.0 license. The code is on <a
+                href="https://github.com/hitch-os/hitch">GitHub</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <a href="./" aria-label="hitch home"><img class="wm-ink" src="assets/brand/wordmark/hitch-wordmark-ink.svg"
+          alt="hitch" width="66" height="22"><img class="wm-light" src="assets/brand/wordmark/hitch-wordmark-light.svg"
+          alt="hitch" width="66" height="22"></a>
+      <nav aria-label="Footer">
+        <a href="https://github.com/hitch-os/hitch">GitHub</a>
+        <a href="https://github.com/hitch-os/hitch/releases">Releases</a>
+        <a href="https://github.com/hitch-os/hitch/issues">Report a problem</a>
+        <a href="https://github.com/hitch-os/hitch/blob/main/LICENSE">Apache-2.0</a>
+      </nav>
+      <p class="fine">Led by <a href="https://rakin-talukder.com">Rakin Talukder</a>. Distribution and product names are
+        trademarks of their owners. Hitch isn't affiliated with or endorsed by any of them. Hitch is developed with AI
+        assistance (Claude); all code is reviewed by the maintainer(s).</p>
     </div>
-    <div class="panel" role="tabpanel" id="panel-appimage" aria-labelledby="tab-appimage" data-panel="appimage" hidden>
-      <div class="code"><button class="copy">Copy</button><pre><code>curl -fsSL https://hitch-os.github.io/hitch/install.sh | sh</code></pre></div>
-      <p class="fine light">Installs the AppImage for your user (no root needed) and keeps it up to date. Or download the <a data-asset="linux-appimage" href="https://github.com/hitch-os/hitch/releases/latest">AppImage</a> or the <a data-asset="linux-tar" href="https://github.com/hitch-os/hitch/releases/latest/download/hitch-linux-x86_64.tar.gz">.tar.gz</a> yourself.</p>
-    </div>
+  </footer>
 
-    <p class="fine light dl-foot"><a id="notes-link" href="https://github.com/hitch-os/hitch/releases/latest">Release notes</a> · <a data-asset="checksums" href="https://github.com/hitch-os/hitch/releases/latest">SHA256SUMS</a> · <a href="https://github.com/hitch-os/hitch/releases">All releases</a></p>
-  </div>
-</section>
-
-<!-- ============ FAQ ============ -->
-<section class="faq" id="faq">
-  <div class="wrap faq-in">
-    <h2 class="big">Questions</h2>
-    <div class="qs">
-      <details><summary>How is this different from a live USB?</summary><p>A live USB starts fresh every time: whatever you install or save is gone after a restart, or squeezed into a small “persistence” file. Hitch makes a normal install, the same as installing onto a laptop's own disk. Apps, settings, files and updates all stay.</p></details>
-      <details><summary>Will it change anything on my PC?</summary><p>No. A Portable drive boots through the standard path for removable drives, so your PC's disk, boot menu and EFI partition are never touched. The one exception is “This PC only” mode, which adds the drive to that PC's boot menu, and only when you choose it.</p></details>
-      <details><summary>Do I need to turn Secure Boot off?</summary><p>For most systems, no. Ubuntu and its flavours, Mint, Zorin, Debian, Fedora, openSUSE and Windows To Go boot with Secure Boot on. Pop!_OS, Kali, Arch, CachyOS and NixOS need it off, and Bazzite needs its key enrolled once. The app shows this on each system's card before you start.</p></details>
-      <details><summary>How fast does the drive need to be?</summary><p>Any drive of 16 GB or more works, but a running system reads and writes lots of small files. A good USB 3 stick or a small external SSD feels like a normal PC. Hitch warns you about slow drives.</p></details>
-      <details><summary>Can each student get a drive with their own account?</summary><p>Yes. Choose “One per drive”, import a CSV of names (Hitch can generate passwords and save the list), and every drive gets its own account and name, like <code>lab-1</code> and <code>lab-2</code>.</p></details>
-      <details><summary>Does Hitch host the systems it installs?</summary><p>No. Hitch downloads each ISO from the project's own servers and checks it, or uses one you already have, and builds everything on your PC. If you hand out drives to the public, check the distribution's trademark policy.</p></details>
-      <details><summary>Can I use it for virtual machines?</summary><p>Yes. On the Drives screen, choose “Save as a virtual disk” and pick a .vmdk (VMware, VirtualBox, QEMU), .vhdx (Hyper-V), .vdi (VirtualBox), .qcow2 (QEMU, virt-manager, GNOME Boxes) or raw .img file. It gets its own IDs and account, just like a drive. Already have a disk image? “Copy a disk image” puts an exact copy on as many drives as you like.</p></details>
-      <details><summary>Is it free?</summary><p>Yes, and open source under the Apache-2.0 license. The code is on <a href="https://github.com/hitch-os/hitch">GitHub</a>.</p></details>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="foot">
-  <div class="wrap foot-in">
-    <a href="./" aria-label="hitch home"><img class="wm-ink" src="assets/brand/wordmark/hitch-wordmark-ink.svg" alt="hitch" width="66" height="22"><img class="wm-light" src="assets/brand/wordmark/hitch-wordmark-light.svg" alt="hitch" width="66" height="22"></a>
-    <nav aria-label="Footer">
-      <a href="https://github.com/hitch-os/hitch">GitHub</a>
-      <a href="https://github.com/hitch-os/hitch/releases">Releases</a>
-      <a href="https://github.com/hitch-os/hitch/issues">Report a problem</a>
-      <a href="https://github.com/hitch-os/hitch/blob/main/LICENSE">Apache-2.0</a>
-    </nav>
-    <p class="fine">Led by <a href="https://rakin-talukder.com">Rakin Talukder</a>. Distribution and product names are trademarks of their owners. Hitch isn't affiliated with or endorsed by any of them. Hitch is developed with AI assistance (Claude); all code is reviewed by the maintainers.</p>
-  </div>
-</footer>
-
-<script src="app.js"></script>
+  <script src="app.js"></script>
 </body>
+
 </html>
