@@ -11,16 +11,16 @@
   var SYSTEMS = [
     { id: "ubuntu", name: "Ubuntu", rel: "26.10 · 26.04 LTS · 24.04 LTS · 22.04 LTS", eds: "Desktop, Server and ten flavours: Kubuntu, Xubuntu, Lubuntu, MATE, Budgie, Studio, Unity, Cinnamon, Edubuntu, Kylin", sb: "on", f: ["sb", "lts"], tint: "#F8DACB", accent: "#E95420" },
     { id: "fedora", name: "Fedora", rel: "45 · 44", eds: "Workstation, KDE Plasma, 12 Spins, 8 Labs, and Atomic: Silverblue, Kinoite, Sway, Budgie, COSMIC", sb: "on", f: ["sb", "atomic"], tint: "#D4E7F6", accent: "#3A8FD6" },
-    { id: "linuxmint", name: "Linux Mint", rel: "22.3 · 21.3 · LMDE 7", eds: "Cinnamon, MATE, Xfce, and LMDE", sb: "on", f: ["sb", "lts"], tint: "#DDEDCB", accent: "#559A2B" },
     { id: "debian", name: "Debian", rel: "13 “trixie”", eds: "GNOME, KDE Plasma, Xfce, Cinnamon, MATE, LXQt, LXDE", sb: "on", f: ["sb", "lts"], tint: "#F7D8DF", accent: "#A81D33" },
-    { id: "zorin", name: "Zorin OS", rel: "18 · 17", eds: "Core", sb: "on", f: ["sb", "lts"], tint: "#CFEAFA", accent: "#168ED0" },
+    { id: "arch", name: "Arch Linux", rel: "Rolling", eds: "12 desktops: KDE Plasma, GNOME, Hyprland, Sway, i3, COSMIC, Xfce and more", sb: "off", f: ["rolling"], tint: "#D2ECFA", accent: "#1793D1" },
+    { id: "linuxmint", name: "Linux Mint", rel: "22.3 · 21.3 · LMDE 7", eds: "Cinnamon, MATE, Xfce, and LMDE", sb: "on", f: ["sb", "lts"], tint: "#DDEDCB", accent: "#559A2B" },
+    { id: "bazzite", name: "Bazzite", rel: "Stable", eds: "KDE Plasma, GNOME, NVIDIA, and Deck / handheld", sb: "key", f: ["atomic", "gaming"], tint: "#E3D9FA", accent: "#8B5CF6" },
+    { id: "kali", name: "Kali Linux", rel: "2026.3", eds: "The live desktop, from your own ISO", sb: "off", f: ["rolling"], tint: "#D5E0F2", accent: "#2653A8" },
+    { id: "cachyos", name: "CachyOS", rel: "Rolling", eds: "11 desktops: KDE Plasma, GNOME, Hyprland, COSMIC, Sway and more", sb: "off", f: ["rolling", "gaming"], tint: "#C9EAE2", accent: "#0E9479" },
     { id: "popos", name: "Pop!_OS", rel: "26.04 · 24.04", eds: "Intel/AMD and NVIDIA graphics, with its own recovery partition", sb: "off", f: ["lts"], tint: "#CFEBEF", accent: "#1C96A5" },
     { id: "opensuse", name: "openSUSE", rel: "Tumbleweed · Leap 16.0", eds: "KDE Plasma, GNOME, Xfce", sb: "on", f: ["sb", "rolling"], tint: "#DFF0CF", accent: "#64A625" },
-    { id: "arch", name: "Arch Linux", rel: "Rolling", eds: "12 desktops: KDE Plasma, GNOME, Hyprland, Sway, i3, COSMIC, Xfce and more", sb: "off", f: ["rolling"], tint: "#D2ECFA", accent: "#1793D1" },
-    { id: "cachyos", name: "CachyOS", rel: "Rolling", eds: "11 desktops: KDE Plasma, GNOME, Hyprland, COSMIC, Sway and more", sb: "off", f: ["rolling", "gaming"], tint: "#C9EAE2", accent: "#0E9479" },
-    { id: "bazzite", name: "Bazzite", rel: "Stable", eds: "KDE Plasma, GNOME, NVIDIA, and Deck / handheld", sb: "key", f: ["atomic", "gaming"], tint: "#E3D9FA", accent: "#8B5CF6" },
+    { id: "zorin", name: "Zorin OS", rel: "18 · 17", eds: "Core", sb: "on", f: ["sb", "lts"], tint: "#CFEAFA", accent: "#168ED0" },
     { id: "nixos", name: "NixOS", rel: "26.11 · 26.05", eds: "GNOME, KDE Plasma, Xfce, Minimal", sb: "off", f: [], tint: "#D9E1F3", accent: "#5277C3" },
-    { id: "kali", name: "Kali Linux", rel: "2026.3", eds: "The live desktop, from your own ISO", sb: "off", f: ["rolling"], tint: "#D5E0F2", accent: "#2653A8" },
     { id: "windows", name: "Windows To Go", rel: "Windows 11 · 10", eds: "From your own ISO, any edition. Windows that runs from a USB drive", sb: "on", f: ["sb"], tint: "#DCE6F0", accent: "#2B6CB0" }
   ];
   var SB_TAG = { on: ["Secure Boot ✓", ""], off: ["Secure Boot off", "warn"], key: ["Enrol its key once", "warn"] };
